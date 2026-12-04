@@ -1,0 +1,12 @@
+node_modules
+.cache
+.env
+.env.*
+_font
+tools
+.git
+.gitignore
+Dockerfile
+docker-compose.yml
+*.log
+npm-debug.log*

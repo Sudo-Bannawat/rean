@@ -1,0 +1,19 @@
+services:
+  andai:
+    build: .
+    container_name: andai
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+      TZ: Asia/Bangkok
+    volumes:
+      # เก็บเสียงที่แคชไว้ ไม่ต้องเสียเครดิตซ้ำหลังรีสตาร์ต
+      - andai_cache:/app/.cache
+
+volumes:
+  andai_cache:

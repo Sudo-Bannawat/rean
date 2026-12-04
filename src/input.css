@@ -1,0 +1,331 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Fonts: TH SarabunIT9 (primary) + TH Sarabun New (fallback) ---------- */
+@font-face {
+  font-family: "TH SarabunIT9";
+  src: url("../fonts/thsarabunit9-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TH SarabunIT9";
+  src: url("../fonts/thsarabunit9-400i.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TH SarabunIT9";
+  src: url("../fonts/thsarabunit9-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TH SarabunIT9";
+  src: url("../fonts/thsarabunit9-700i.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TH Sarabun New";
+  src: url("../fonts/thsarabunnew-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TH Sarabun New";
+  src: url("../fonts/thsarabunnew-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    font-size: 17px;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (min-width: 1024px) {
+    html {
+      font-size: 18px;
+    }
+  }
+
+  body {
+    @apply font-thai bg-paper text-ink antialiased;
+    line-height: 1.45;
+  }
+
+  ::selection {
+    @apply bg-sun-200 text-ink;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-thai font-bold leading-tight;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-4 ring-brand-300/70 ring-offset-2 ring-offset-paper;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-ink/15 rounded-full;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-ink/90 px-4 py-2
+           font-bold leading-none shadow-pop transition
+           active:translate-y-[3px] active:shadow-none disabled:opacity-50
+           disabled:shadow-none disabled:translate-y-0 select-none;
+  }
+  .btn-primary {
+    @apply bg-brand-500 text-white hover:bg-brand-400;
+  }
+  .btn-sun {
+    @apply bg-sun-300 text-ink hover:bg-sun-200;
+  }
+  .btn-mint {
+    @apply bg-mint-300 text-ink hover:bg-mint-200;
+  }
+  .btn-coral {
+    @apply bg-coral-300 text-ink hover:bg-coral-200;
+  }
+  .btn-white {
+    @apply bg-white text-ink hover:bg-cream;
+  }
+  .btn-plum {
+    @apply bg-plum-300 text-ink hover:bg-plum-200;
+  }
+  .btn-ghost {
+    @apply border-transparent bg-transparent shadow-none text-ink/70 hover:bg-ink/5 hover:text-ink;
+  }
+  .btn-sm {
+    @apply rounded-xl px-3 py-1.5 text-sm shadow-pop-sm;
+  }
+  .btn-lg {
+    @apply rounded-3xl px-6 py-3 text-xl;
+  }
+  .btn-icon {
+    @apply h-11 w-11 shrink-0 rounded-full p-0;
+  }
+
+  .card {
+    @apply rounded-3xl border-2 border-ink/10 bg-white shadow-soft;
+  }
+  .card-flat {
+    @apply rounded-2xl border-2 border-ink/10 bg-white;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-cream px-3 py-1
+           text-sm font-bold text-ink/70;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 rounded-2xl px-3 py-2.5 font-bold text-ink/65 transition
+           hover:bg-white hover:text-ink;
+  }
+  .nav-item-active {
+    @apply bg-white text-ink shadow-lift;
+  }
+  .nav-item-active .nav-dot {
+    @apply bg-brand-500;
+  }
+
+  .option {
+    @apply flex w-full items-start gap-3 rounded-2xl border-2 border-ink/10 bg-white px-4 py-3
+           text-left transition hover:border-brand-300 hover:bg-brand-50/60;
+  }
+  .option-selected {
+    @apply border-brand-400 bg-brand-50;
+  }
+  .option-correct {
+    @apply border-mint-400 bg-mint-100;
+  }
+  .option-wrong {
+    @apply border-coral-400 bg-coral-100;
+  }
+
+  .reading-text {
+    @apply text-[1.55rem] leading-[1.75] tracking-[0.005em] text-ink;
+  }
+  .word-display {
+    @apply font-bold leading-[1.15] tracking-tight;
+  }
+
+  .section-label {
+    @apply text-xs font-bold uppercase tracking-[0.18em] text-ink/40;
+  }
+
+  .pill-tab {
+    @apply rounded-full border-2 border-ink/10 bg-white px-4 py-1.5 text-sm font-bold text-ink/60
+           transition hover:border-brand-300 hover:text-ink;
+  }
+  .pill-tab-active {
+    @apply border-ink/80 bg-ink text-white hover:text-white;
+  }
+
+  .practice-line {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(2.4rem - 1px),
+      rgba(32, 50, 63, 0.12) calc(2.4rem - 1px),
+      rgba(32, 50, 63, 0.12) 2.4rem
+    );
+    line-height: 2.4rem;
+  }
+
+  .syllable {
+    @apply inline-block rounded-lg px-0.5;
+  }
+  .syllable-a {
+    @apply text-brand-600;
+  }
+  .syllable-b {
+    @apply text-coral-500;
+  }
+  .syllable-c {
+    @apply text-mint-500;
+  }
+
+  .stat-value {
+    @apply font-bold leading-none text-3xl;
+  }
+
+  .progress-track {
+    @apply h-2.5 w-full overflow-hidden rounded-full bg-ink/10;
+  }
+  .progress-fill {
+    @apply h-full rounded-full bg-brand-400 transition-[width] duration-500;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+/* TTS highlight states */
+.speaking-sentence {
+  background: linear-gradient(180deg, transparent 55%, rgba(249, 190, 51, 0.45) 55%);
+  border-radius: 4px;
+}
+.speaking-paragraph {
+  background: rgba(255, 229, 163, 0.35);
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 2px rgba(249, 190, 51, 0.35);
+}
+
+/* Range slider */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(32, 50, 63, 0.12);
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #1d7fb8;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(32, 50, 63, 0.35);
+  cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #1d7fb8;
+  border: 2px solid #fff;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- Print: exam sheets ---------- */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 14mm;
+  }
+  body {
+    background: #fff !important;
+    font-size: 15pt;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .card,
+  .card-flat {
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+    break-inside: avoid;
+  }
+  .print-page {
+    break-after: page;
+  }
+  .reading-text {
+    font-size: 15pt;
+    line-height: 1.9;
+  }
+  a[href]::after {
+    content: "";
+  }
+}
+.print-only {
+  display: none;
+}

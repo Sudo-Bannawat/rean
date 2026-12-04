@@ -1,0 +1,19 @@
+{
+  "name": "an-dai-reading-club",
+  "version": "1.0.0",
+  "private": true,
+  "description": "เว็บไซต์การเรียนรู้การอ่าน ป.1 สไตล์ข้อสอบ RT (อ่านออกเสียง + อ่านรู้เรื่อง) พร้อมเสียงอ่าน Paxa Labs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "css": "tailwindcss -i ./src/input.css -o ./assets/css/app.css --watch",
+    "build": "tailwindcss -i ./src/input.css -o ./assets/css/app.css --minify",
+    "serve": "python -m http.server 5173"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  },
+  "dependencies": {
+    "lucide": "^0.545.0"
+  }
+}

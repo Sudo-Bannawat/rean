@@ -1,0 +1,127 @@
+﻿<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FFFBF2" />
+    <title>อ่านได้ · ศูนย์เรียนรู้นักอ่าน ป.1</title>
+    <meta
+      name="description"
+      content="เว็บฝึกอ่านภาษาไทยสำหรับนักเรียนชั้น ป.1 แนวข้อสอบ RT ทั้งการอ่านออกเสียงและการอ่านรู้เรื่อง พร้อมเสียงอ่านและแบบฝึกหัดโต้ตอบ"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>"
+    />
+    <link rel="stylesheet" href="./assets/css/app.css?v=2" />
+  </head>
+  <body class="min-h-screen">
+    <a
+      href="#view"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
+      >ข้ามไปเนื้อหา</a
+    >
+
+    <!-- ============================ Top bar ============================ -->
+    <header class="no-print sticky top-0 z-30 border-b border-ink/5 bg-paper/85 backdrop-blur-md">
+      <div class="mx-auto flex max-w-[1400px] items-center gap-3 px-4 py-3 lg:px-8">
+        <a href="#/" class="flex items-center gap-2.5 lg:w-[240px]">
+          <span class="grid h-11 w-11 place-items-center rounded-2xl border-2 border-ink/90 bg-sun-300 shadow-pop-sm">
+            <i data-lucide="book-open-text" class="h-6 w-6"></i>
+          </span>
+          <span class="leading-none">
+            <span class="block text-2xl font-bold tracking-tight">อ่านได้</span>
+            <span class="block text-xs font-bold text-ink/50">นักอ่าน ป.1</span>
+          </span>
+        </a>
+
+        <div class="ml-auto flex items-center gap-2">
+          <button
+            id="streakBtn"
+            class="chip hover:bg-sun-100"
+            title="จำนวนวันเรียนติดต่อกัน"
+            aria-label="จำนวนวันเรียนติดต่อกัน"
+          >
+            <i data-lucide="flame" class="h-4 w-4 text-coral-500"></i>
+            <span id="streakValue">0</span>
+          </button>
+          <button id="starBtn" class="chip hover:bg-sun-100" title="ดาวที่สะสมได้" aria-label="ดาวที่สะสมได้">
+            <i data-lucide="star" class="h-4 w-4 text-sun-500"></i>
+            <span id="starValue">0</span>
+          </button>
+          <button id="voiceBtn" class="btn btn-white btn-icon" title="ตั้งค่าเสียงอ่าน" aria-label="ตั้งค่าเสียงอ่าน">
+            <i data-lucide="volume-2" class="h-5 w-5"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mx-auto flex max-w-[1400px] gap-6 px-4 pb-28 pt-4 lg:px-8 lg:pb-10">
+      <!-- ============================ Sidebar ============================ -->
+      <aside class="no-print hidden lg:block lg:w-[240px] lg:shrink-0">
+        <div class="sticky top-24">
+          <nav id="sidebarNav" class="space-y-1" aria-label="เมนูหลัก"></nav>
+
+          <div class="mt-6 rounded-3xl border-2 border-ink/10 bg-gradient-to-br from-brand-50 to-cream p-4">
+            <p class="text-sm font-bold text-ink/80">💡 เคล็ดลับวันนี้</p>
+            <p class="mt-1 text-sm leading-snug text-ink/60">อ่านช้าแต่ชัด ดีกว่าอ่านเร็วจนตกหล่น</p>
+          </div>
+          <p class="mt-3 px-2 text-[0.7rem] font-bold text-ink/30">
+            เสียงอ่าน: <span id="ttsCredit">กำลังตรวจสอบ…</span>
+          </p>
+        </div>
+      </aside>
+
+      <!-- ============================== Main ============================== -->
+      <main id="view" class="min-w-0 flex-1" tabindex="-1"></main>
+    </div>
+
+    <!-- ============================ Bottom nav ============================ -->
+    <nav
+      id="bottomNav"
+      class="no-print fixed inset-x-0 bottom-0 z-30 border-t border-ink/10 bg-white/95 px-2 pb-[max(0.4rem,env(safe-area-inset-bottom))] pt-1.5 backdrop-blur lg:hidden"
+      aria-label="เมนูหลักบนมือถือ"
+    ></nav>
+
+    <!-- ============================== Modal ============================== -->
+    <div
+      id="modalRoot"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/40 p-4 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+      <div
+        class="max-h-[88vh] w-full max-w-lg animate-pop-in overflow-y-auto rounded-4xl border-2 border-ink/10 bg-paper p-6 shadow-soft"
+      >
+        <div class="mb-3 flex items-start justify-between gap-3">
+          <h2 id="modalTitle" class="text-2xl"></h2>
+          <button id="modalClose" class="btn btn-ghost btn-icon" aria-label="ปิด">
+            <i data-lucide="x" class="h-5 w-5"></i>
+          </button>
+        </div>
+        <div id="modalBody" class="text-[1.05rem] leading-relaxed text-ink/75"></div>
+        <div id="modalActions" class="mt-5 flex flex-wrap justify-end gap-2"></div>
+      </div>
+    </div>
+
+    <div
+      id="toastRoot"
+      class="no-print pointer-events-none fixed bottom-24 left-1/2 z-[60] flex w-[min(92vw,26rem)] -translate-x-1/2 flex-col items-center gap-2 lg:bottom-8"
+    ></div>
+    <div id="confettiRoot" class="no-print pointer-events-none fixed inset-0 z-[55] overflow-hidden"></div>
+
+    <script src="./assets/js/data.js?v=2"></script>
+    <script src="./assets/js/vendor/lucide.min.js"></script>
+    <script src="./assets/js/store.js?v=2"></script>
+    <script src="./assets/js/tts.js?v=2"></script>
+    <script src="./assets/js/ui.js?v=2"></script>
+    <script src="./assets/js/views/home.js?v=2"></script>
+    <script src="./assets/js/views/practice.js?v=2"></script>
+    <script src="./assets/js/views/passages.js?v=2"></script>
+    <script src="./assets/js/views/match.js?v=2"></script>
+    <script src="./assets/js/views/exam.js?v=2"></script>
+    <script src="./assets/js/views/progress.js?v=2"></script>
+    <script src="./assets/js/app.js?v=2"></script>
+  </body>
+</html>

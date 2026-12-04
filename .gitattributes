@@ -1,0 +1,7 @@
+* text=auto
+Dockerfile text eol=lf
+*.sh text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+assets/fonts/*.woff2 binary
+assets/js/vendor/lucide.min.js -diff linguist-vendored
